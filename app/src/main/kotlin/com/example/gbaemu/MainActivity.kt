@@ -125,7 +125,7 @@ class MainActivity : ComponentActivity() {
 
     // ------------------------------------------------------------------ actions
 
-    private fun setPlaying(p: Boolean) {
+    private fun setPlayMode(p: Boolean) {
         if (p) playStartMs = SystemClock.elapsedRealtime() else commitPlayTime()
         playing = p
         requestedOrientation = if (p) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
@@ -180,7 +180,7 @@ class MainActivity : ComponentActivity() {
 
     private fun loadRom(rom: RomEntry) {
         if (loading) return
-        if (rom.uri == currentRom?.uri) { setPlaying(true); return } // already loaded: just resume it
+        if (rom.uri == currentRom?.uri) { setPlayMode(true); return } // already loaded: just resume it
         loading = true
         thread(name = "rom-load") {
             try {
@@ -192,7 +192,7 @@ class MainActivity : ComponentActivity() {
                     savFile = File(filesDir, "rom_${rom.key}.sav")
                     savFile?.takeIf { it.exists() }?.let { gba.bus.cart.loadSave(it.readBytes()) }
                     loading = false
-                    setPlaying(true)
+                    setPlayMode(true)
                 }
             } catch (e: Exception) {
                 runOnUiThread {
@@ -217,7 +217,7 @@ class MainActivity : ComponentActivity() {
         val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             uri?.let { loadRom(entryFromUri(it)) }
         }
-        BackHandler(enabled = playing) { setPlaying(false) }
+        BackHandler(enabled = playing) { setPlayMode(false) }
 
         if (playing) {
             LandscapeGame()
@@ -235,8 +235,8 @@ class MainActivity : ComponentActivity() {
                 lastPlayedOf = { prefs.getLong("lp_${it.key}", 0L) },
                 hasSave = { File(filesDir, "rom_${it.key}.sav").exists() },
                 onOpenRom = { loadRom(it) },
-                onResume = { setPlaying(true) },
-                onQuickBoot = { gba.reset(); setPlaying(true) }, // restart the loaded game from power-on (SRAM is kept)
+                onResume = { setPlayMode(true) },
+                onQuickBoot = { gba.reset(); setPlayMode(true) }, // restart the loaded game from power-on (SRAM is kept)
                 onPickFolder = { pickFolder.launch(null) },
                 onPickFile = { pickFile.launch(arrayOf("*/*")) },
                 onRescan = { scanFolder() },
