@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Black Game Boy silhouette; cut-outs (bezel, d-pad, A/B, start/select) are transparent via evenOdd. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M41,24 H67 A3,3 0 0 1 70,27 V78 A6,6 0 0 1 64,84 H41 A3,3 0 0 1 38,81 V27 A3,3 0 0 1 41,24 Z M42,28 H66 V52 H42 Z M45,31 H63 V49 H45 Z M45.5,59 H48.5 V61.5 H51 V64.5 H48.5 V67 H45.5 V64.5 H43 V61.5 H45.5 Z M60.8,62 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 Z M55.8,66 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 Z M42.5,74.5 H48.5 V76.5 H42.5 Z M50.5,74.5 H56.5 V76.5 H50.5 Z" />
+</vector>
